@@ -1,0 +1,84 @@
+<div class="container">
+  <h2>Ficha del Estudiante Unipaz</h2>
+
+  <!-- Formulario con enlace bidireccional (ngModel) -->
+  <div class="formulario">
+    <input type="text" placeholder="Nombre completo" [(ngModel)]="nombre" />
+
+    <input type="number" placeholder="Código estudiantil" [(ngModel)]="codigo" />
+
+    <select [(ngModel)]="programa">
+      <option value="">Seleccione programa</option>
+      <option>Veterinaria</option>
+      <option>Ing. Informatica</option>
+      <option>Ing. Ambiental</option>
+      <option>Derecho</option>
+    </select>
+
+    <!-- Entrada numérica para el semestre -->
+    <input 
+      type="number" 
+      min="1" 
+      max="10" 
+      [(ngModel)]="semestre" 
+      placeholder="Semestre (1-10)" 
+    />
+
+    <input type="email" placeholder="Correo" [(ngModel)]="correo" />
+
+    <!-- Selección de beca -->
+    <label>
+      <input type="checkbox" [(ngModel)]="tieneBeca" />
+      ¿Beca Icetex?
+    </label>
+
+    <!-- Selección de color favorito -->
+    <label>
+      Color favorito:
+      <input type="color" [(ngModel)]="colorFavorito" />
+    </label>
+
+    <!-- Botones con eventos y control de estado -->
+    <div class="acciones">
+      <button 
+        (click)="guardar()" 
+        [disabled]="!nombre || !correo">
+        Guardar
+      </button>
+
+      <button (click)="limpiar()">
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <!-- Vista previa dinámica (solo se muestra si hay nombre) -->
+  @if (nombre) {
+    <div 
+      class="preview"
+      [style.backgroundColor]="colorFavorito"
+      [class.semestre-avanzado]="semestre >= 7"
+    >
+      <!-- Interpolación de datos -->
+      <h3>
+        Hola, {{ nombre }}, estudiante de {{ programa }} — Unipaz
+      </h3>
+
+      <p><strong>Código:</strong> {{ codigo }}</p>
+      <p><strong>Correo:</strong> {{ correo }}</p>
+
+      <!-- Validación del correo institucional -->
+      <p>
+        <strong>Correo válido:</strong>
+        {{ correoValido() ? '✓' : '✗' }}
+      </p>
+
+      <p><strong>Semestre:</strong> {{ semestre }}</p>
+      <p><strong>Beca:</strong> {{ tieneBeca ? 'Sí' : 'No' }}</p>
+
+      <!-- Uso de signals para estado y contador -->
+      <p><strong>Estado:</strong> {{ estado() }}</p>
+      <p><strong>Veces guardado:</strong> {{ contadorGuardados() }}</p>
+    </div>
+  }
+</div>

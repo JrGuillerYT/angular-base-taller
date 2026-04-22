@@ -518,7 +518,7 @@ git push origin taller-01/<tu-codigo>-<tu-apellido>
    - [x] Property Binding (ejemplos: ...)
    - [x] Event Binding (ejemplos: ...)
    - [x] Two-Way Binding con ngModel
-   - [ ] Bonus (si aplica)
+   - [] Bonus (si aplica)
 
    ## Capturas de pantalla
    (arrastra aquí 1-2 imágenes de la app corriendo)

@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+/* Ajuste global de caja */
+* {
+  box-sizing: border-box;
+}
+
+/* Configuración base del documento */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Estilos generales de la aplicación */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top left, #e8f1ff 0%, #f7fbff 45%, #eefaf4 100%);
+  color: #1f2937;
+}
